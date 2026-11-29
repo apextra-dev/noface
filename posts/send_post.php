@@ -11,10 +11,12 @@
             mysqli_stmt_bind_param($contentStmt, "sss", $raw_post_topic, $raw_post_content, $sender_id);
 
             if (mysqli_stmt_execute($contentStmt)) {
+                mysqli_stmt_close($contentStmt);
+                mysqli_close($connection);
                 header("Location: http://localhost/pyha/index.php");
                 exit;
             } else {
-                echo "Ошибка";
+                echo "Произошла ошибка. Проверьте подключение к сети";
             }
             mysqli_stmt_close($contentStmt);
         } 

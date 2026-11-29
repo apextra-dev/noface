@@ -21,3 +21,27 @@ commentInput.addEventListener(('input'), () => {
         sendCommentBtn.disabled = false;
     }
 });
+
+let comments = document.querySelectorAll('#post-window-comment-list article');
+let totalComments = comments.length;
+let loadMoreBtn = document.getElementById('post-window-load-more-btn');
+
+let visibleCount = 10;
+const step = 10;
+
+function updateCommentsVisibility() {
+    comments.forEach((article, index) => {
+        article.style.display = index < visibleCount ? "flex" : "none"; 
+    });
+
+    if(visibleCount >= totalComments) {
+        loadMoreBtn.style.display = "none";
+    }
+}
+
+updateCommentsVisibility();
+
+loadMoreBtn.addEventListener(('click'), () => {
+    visibleCount += step;
+    updateCommentsVisibility();
+});

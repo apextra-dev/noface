@@ -359,7 +359,7 @@
     font-size: 16px;
 }
 
-.post-window-comments button {
+.post-window-send-comment-btn {
     background-color: var(--main-theme-color);
     border: none;
     border-radius: 20px;
@@ -388,4 +388,53 @@
 
 .post-window-comments span {
     font-size: 12px;
+}
+
+.post-window-comment-list {
+    margin-top: 40px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.post-window-comment-container {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.post-window-comment-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.post-window-comment-header p {
+    font-size: 14px;
+    color: #a9a9a9;
+}
+
+.post-window-load-more-section {
+    display: flex;
+    justify-content: center;
+}
+
+.post-window-load-more-btn {
+    background-color: transparent;
+    border: solid 2px var(--main-theme-color);
+    border-radius: 10px;
+
+    color: var(--main-theme-color);
+    font-size: 16px;
+    font-weight: 700;
+    
+    width: 50%;
+    padding: 15px;
+
+    transition: all ease 0.2s;
+
+    &:hover {
+        opacity: 75%;
+    }
 }

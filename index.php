@@ -21,26 +21,26 @@
         <main class="home-main">
             <section class="post-list">
                 <center><h2>Главная</h2></center>
-                <?php if($result && mysqli_num_rows($result) != 0): ?>
-                    <?php while($row = mysqli_fetch_assoc($result)): ?>
+                <?php if(!empty($posts)): ?>
+                        <?php foreach($posts as $post): ?>
                         <article class="post-container">
                             <div class="post-header">
                                 <div>
-                                    <p><?= date("d.m.y", strtotime($row['created_at'])) ?></p>
-                                    <a href="post.php?id=<?= $row['id'] ?>" class="post-main-link"><h3><?= nl2br(htmlspecialchars($row['post_topic'], ENT_QUOTES, 'UTF-8')) ?></h3></a>
+                                    <p><?= $post['created_at'] ?></p>
+                                    <a href="post.php?id=<?= $post['id'] ?>" class="post-main-link"><h3><?= $post['post_topic'] ?></h3></a>
                                 </div>
                                 <div class="share-post-block">
-                                    <button type="button" class="share-post" data-post-id="<?= $row['id'] ?>" data-post-title="<?= htmlspecialchars($row['post_topic'], ENT_QUOTES, 'UTF-8') ?>">
+                                    <button type="button" class="share-post" data-post-id="<?= $post['id'] ?>" data-post-title="<?= $post['post_topic'] ?>">
                                         <img src="./assets/images/home/post/share_img.svg" alt="Поделиться">
                                     </button>
                                     <span class="share-text">Поделиться</span>
                                 </div>
                             </div>
-                                <h4 class="post-content-text"><?= nl2br(htmlspecialchars($row['post_content'], ENT_QUOTES, 'UTF-8'))?></h4>
+                                <h4 class="post-content-text"><?= $post['post_content'] ?></h4>
                             <button class="read-more-btn" style="display: none;">Читать дальше...</button>
                             <div class="post-community-actions">
                                 <div class="post-comments">
-                                    <span style="font-weight: 700;">11</span>
+                                    <span style="font-weight: 700;"><?= $post['count_comments'] ?></span>
                                     <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
                                         <rect width="32" height="32" transform="matrix(-1 0 0 1 32 0)" fill="url(#pattern0_410_6)"/>
                                         <defs>
@@ -53,7 +53,7 @@
                                 </div>
                             </div>
                         </article>
-                    <?php endwhile; ?>     
+                        <?php endforeach; ?>  
                 <?php else: ?>
                     <center><p>Постов ещё нет... Станьте первым</p></center>
                 <?php endif; ?>
