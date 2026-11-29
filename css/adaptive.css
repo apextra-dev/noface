@@ -15,6 +15,11 @@
     .post-window {
         max-width: 80%;
     }
+    .post-window-comments {
+        max-width: 80%;
+        margin: 0 auto;
+        margin-top: 70px;
+    }
 }
 
 @media (max-width: 768px) {
@@ -124,5 +129,14 @@
     .post-window-topic {
         font-size: 22px;
         margin-bottom: 15px;
+    }
+    .post-window-action-list {
+        max-width: 100%;
+        margin: 0 auto;
+    }
+    .post-window-comments {
+        max-width: 100%;
+        margin: 0 auto;
+        margin-top: 70px;
     }
 }

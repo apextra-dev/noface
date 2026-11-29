@@ -1,7 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
     const toast = document.createElement('div');
     toast.className = 'toast-notification';
-    toast.textContent = 'Ссылка скопирована в буфер обмена';
+    toast.textContent = 'Ссылка на пост скопирована в буфер обмена';
     document.body.appendChild(toast);
 
     let toastTimeout;
@@ -46,7 +46,7 @@ document.addEventListener('DOMContentLoaded', () => {
     async function copyToClipboard(text) {
         try {
             await navigator.clipboard.writeText(text);
-            showToast('Ссылка скопирована в буфер обмена');
+            showToast('Ссылка на пост скопирована в буфер обмена');
         } catch(err) {
             const input = document.createElement('input');
             input.value = text;
@@ -54,7 +54,7 @@ document.addEventListener('DOMContentLoaded', () => {
             input.select();
             document.execCommand('copy');
             document.body.removeChild(input);
-            showToast('Ссылка скопирована в буфер обмена');
+            showToast('Ссылка на пост скопирована в буфер обмена');
         }
     }
 });

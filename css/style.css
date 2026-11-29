@@ -28,7 +28,7 @@
 
     width: 100%;
     padding: 20px;
-    padding-bottom: 30px;
+    padding-bottom: 10px;
 
     margin-top: 70px;
     margin-bottom: 70px;
@@ -97,7 +97,7 @@
 
 .share-text {
     color: var(--main-theme-color);
-    font-size: 12px;
+    font-size: 11px;
 }
 
 .share-post img {
@@ -138,6 +138,25 @@
     &:hover {
         opacity: 75%;
     }
+}
+
+.post-community-actions {
+    margin-top: 10px;
+    padding-top: 15px;
+    border-top: solid 1px var(--button-color);
+
+    display: flex;
+    align-items: center;
+}
+
+.post-comments {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+
+    background-color: var(--button-color);
+    padding: 5px 10px;
+    border-radius: 10px;
 }
 
 
@@ -240,6 +259,11 @@
     margin-right: 10%;
 }
 
+.post-window-action-list {
+    max-width: 70%;
+    margin: 0 auto;
+}
+
 .post-window {
     max-width: 60%;
     margin: 0 auto;
@@ -277,3 +301,91 @@
     margin-bottom: 20px;
 }
 
+.post-window-content {
+    margin-bottom: 20px;
+}
+
+.post-window-community-actions {
+    display: flex;
+    align-items: center;
+}
+
+.post-window-number-comments {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+
+    background-color: var(--button-color);
+    padding: 5px 10px;
+    border-radius: 10px;
+}
+
+.post-window-comments-header {
+    max-width: 70%;
+    margin: 0 auto;
+    margin-top: 70px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.post-window-comments {
+    max-width: 60%;
+    margin: 0 auto;
+    margin-top: 100px;
+}
+
+.post-window-send-comment {
+    display: flex;
+    flex-direction: column;
+}
+
+.post-window-comment-input-section {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.post-window-input-comment {
+    background-color: var(--container-color);
+    border: none;
+    border-radius: 10px;
+    resize: none;
+
+    padding: 20px 25px;
+
+    width: 100%;
+    font-size: 16px;
+}
+
+.post-window-comments button {
+    background-color: var(--main-theme-color);
+    border: none;
+    border-radius: 20px;
+
+    transition: all ease 0.2s;
+
+    &:hover {
+        opacity: 75%;
+    }
+
+    &:disabled {
+        opacity: 50%;
+    }
+}
+
+.post-window-comments svg {
+    display: block;
+    align-items: center;
+
+    transition: all ease 0.2s;
+
+    &:hover {
+        opacity: 75%;
+    }
+}
+
+.post-window-comments span {
+    font-size: 12px;
+}
