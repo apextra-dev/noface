@@ -1,6 +1,6 @@
 <?php require_once './posts/load_posts.php' ?>
+<?php require_once './db/load_user_data.php' ?>
 <?php require_once './db/cookies.php' ?>
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -16,7 +16,16 @@
     <div class="container">
         <header>
             <a href="index.php"><h1>Noface</h1></a>
-            <a class="create-back-btn" href="create-post.php">Создать пост</a>
+            <section class="header-actions-section">
+                <a class="create-back-btn" href="create-post.php">Создать пост</a>
+                <?php foreach($user_data as $user): ?>
+                    <?php if(!empty($user_data)): ?>
+                        <h5 title="Это вы: "><?= nl2br(htmlspecialchars($user['user_name'], ENT_QUOTES, 'UTF-8')) ?></h5>
+                    <?php else: ?>
+                        <h5 title="Это вы: ">Anonymous</h5>
+                    <?php endif; ?>
+                <?php endforeach; ?>
+            </section>
         </header>
         <main class="home-main">
             <section class="post-list">
@@ -26,7 +35,10 @@
                         <article class="post-container">
                             <div class="post-header">
                                 <div>
-                                    <p><?= $post['created_at'] ?></p>
+                                    <div class="post-sender-name-date">
+                                        <h4 class="post-sender-name"><?=$post['sender_name']?></h4>
+                                        <p><?= $post['created_at'] ?></p>
+                                    </div>
                                     <a href="post.php?id=<?= $post['id'] ?>" class="post-main-link"><h3><?= $post['post_topic'] ?></h3></a>
                                 </div>
                                 <div class="share-post-block">
@@ -39,6 +51,9 @@
                                 <h4 class="post-content-text"><?= $post['post_content'] ?></h4>
                             <button class="read-more-btn" style="display: none;">Читать дальше...</button>
                             <div class="post-community-actions">
+                                <button class="post-like_btn" type="button">
+
+                                </button>
                                 <div class="post-comments">
                                     <span style="font-weight: 700;"><?= $post['count_comments'] ?></span>
                                     <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">

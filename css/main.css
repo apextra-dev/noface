@@ -22,6 +22,11 @@
     color: white;
 }
 
+p,h1,h2,h3,h4,h5,h6 {
+    margin: 0;
+    padding: 0;
+}
+
 textarea::-webkit-scrollbar {
     width: 14px;
 }
@@ -66,6 +71,24 @@ header {
     align-items: center;
 
     padding: 20px;
+}
+
+.header-actions-section {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.header-actions-section h5 {
+    color: var(--main-theme-color);
+    text-decoration: underline;
+    font-size: 16px;
+
+    transition: all ease 0.2s;
+
+    &:hover {
+        transform: scale(1.05);
+    }
 }
 
 header h1 {
@@ -141,6 +164,18 @@ footer h5 {
 @media (max-width: 768px) {
     header {
         padding: 14px 16px;
+    }
+
+    .header-actions-section {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .header-actions-section h5 {
+        font-size: 12px;
+        text-decoration: underline;
+        color: var(--main-theme-color);
     }
 
     header h1 {

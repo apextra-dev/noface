@@ -34,6 +34,27 @@
     margin-bottom: 70px;
 }
 
+.post-sender-name-date {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+
+    margin-bottom: 10px;
+}
+
+.post-sender-name-date p {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.post-sender-name {
+    color: var(--main-theme-color);
+    font-weight: 700;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
 .post-main-link::after {
     content: "";
     position: absolute;
@@ -49,8 +70,6 @@
 .post-container p {
     font-size: 12px;
     color: #a9a9a9;
-    
-    margin-bottom: 5px;
 }
 
 .post-header {
@@ -120,7 +139,7 @@
     overflow: hidden;
 }
 
-.post-container h4 {
+.post-content-text {
     font-weight: 500;
 }
 
@@ -147,6 +166,7 @@
 
     display: flex;
     align-items: center;
+    gap: 10px;
 }
 
 .post-comments {
@@ -291,6 +311,19 @@
     font-weight: 600;
 }
 
+.post-window-sender-name-date {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-bottom: 10px;
+}
+
+.post-window-sender-name-date h4 {
+    font-size: 20px;
+    color: var(--main-theme-color);
+}
+
 .post-window-date {
     color: #a9a9a9;
     font-weight: 600;
@@ -344,7 +377,7 @@
 .post-window-comment-input-section {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 10px;
 }
 
 .post-window-input-comment {
@@ -353,10 +386,10 @@
     border-radius: 10px;
     resize: none;
 
-    padding: 20px 25px;
+    padding: 15px 20px;
 
     width: 100%;
-    font-size: 16px;
+    font-size: 14px;
 }
 
 .post-window-send-comment-btn {
@@ -388,6 +421,9 @@
 
 .post-window-comments span {
     font-size: 12px;
+    text-align: end;
+
+    margin-right: 60px;
 }
 
 .post-window-comment-list {

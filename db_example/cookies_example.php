@@ -18,7 +18,7 @@ if ($currentUserId !== null) {
 
 if (!$userExists) {
     $uniqId = bin2hex(random_bytes(16));
-    $user_name = "noface";
+    $user_name = "username";
     $insertStmt = mysqli_prepare($connection, "INSERT INTO users(user_id, user_name) VALUES(?, ?)");
     mysqli_stmt_bind_param($insertStmt, "ss", $uniqId, $user_name);
 

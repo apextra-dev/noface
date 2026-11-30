@@ -7,7 +7,7 @@
     if ($post_id > 0) {
         mysqli_set_charset($connection, 'utf8mb4');
 
-        $stmt = mysqli_prepare($connection, "SELECT post_topic, post_content, sender_id, created_at FROM posts WHERE id = ?");
+        $stmt = mysqli_prepare($connection, "SELECT post_topic, post_content, sender_id, sender_name, created_at FROM posts WHERE id = ?");
         mysqli_stmt_bind_param($stmt, "i", $post_id);
         mysqli_stmt_execute($stmt);
         $result = mysqli_stmt_get_result($stmt);
@@ -58,7 +58,10 @@
                 <article class="post-window">
                     <div class="post-window-header">
                         <div>
-                            <p class="post-window-date"><?= date("d.m.y", strtotime($post['created_at'])) ?></p>
+                            <div class="post-window-sender-name-date">
+                                <h4><?=$post['sender_name']?></h4>
+                                <p class="post-window-date"><?= date("d.m.y", strtotime($post['created_at'])) ?></p>
+                            </div>
                             <h1 class="post-window-topic">
                                 <?= nl2br(htmlspecialchars($post['post_topic'], ENT_QUOTES, 'UTF-8')) ?>
                             </h1>
@@ -91,10 +94,10 @@
                 <div class="post-window-comments">
                     <form class="post-window-send-comment" method="POST" action="./posts/send_comment.php?id=<?= $post_id ?>">
                         <div class="post-window-comment-input-section">
-                            <textarea name="post-window-input-comment" class="post-window-input-comment" id="post-window-input-comment" placeholder="Присоединитесь к обсуждению..." rows="1"></textarea>
+                            <textarea name="post-window-input-comment" class="post-window-input-comment" id="post-window-input-comment" placeholder="Напишите комментарий..." rows="1"></textarea>
                             <button type="submit" class="post-window-send-comment-btn" id="post-window-send-comment-btn" disabled>
-                                <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-                                    <rect width="60" height="60" fill="url(#pattern0_413_3)"/>
+                                <svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+                                    <rect width="50" height="50" fill="url(#pattern0_413_3)"/>
                                     <defs>
                                     <pattern id="pattern0_413_3" patternContentUnits="objectBoundingBox" width="1" height="1">
                                     <use xlink:href="#image0_413_3" transform="scale(0.000976562)"/>
@@ -117,6 +120,8 @@
                                     <p><?= $comment['content'] ?></p>
                                 </article>
                             <?php endforeach; ?>
+                        <?php else: ?>
+                            <center><p>Комментариев к посту пока нет. Станьте первым...</p></center>
                         <?php endif; ?>
                         <div class="post-window-load-more-section">
                             <button type="button" id="post-window-load-more-btn" class="post-window-load-more-btn">+ Показать ещё</button>
