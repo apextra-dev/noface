@@ -1,3 +1,3 @@
 # Noface
 
-## Полностью анонимный форум
+## Completely anonymous forum
